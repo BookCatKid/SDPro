@@ -1,0 +1,13 @@
+.pio/
+.vscode/
+.DS_Store
+*.elf
+*.bin
+*.bin.gz
+*.zip
+__pycache__/
+.env*
+stock/
+RECOVERY-KEY*
+include/recovery_key.h
+secrets*
