@@ -14,7 +14,7 @@ The board should have an ESP-12F and 4 MiB of flash. Do not use this image on an
 
 ## Install over Wi-Fi
 
-1. Save both **SDPro_Cove_1.1.0.bin** from [the release](https://github.com/BookCatKid/SDPro/releases/tag/v1.1.0) and the [original May firmware](https://raw.githubusercontent.com/JUZIPi-tech/SD_PRO/5dc22a11d6ca5ffa8cc2aad103cd82e7c77d7e1d/SDPro_V1.0.6_20260525_174828.bin). Compare their SHA-256 hashes with the [tested files](docs/round-trip.md). Keep the original file accessible offline.
+1. Save both **SDPro_Cove_1.1.0.bin** from [the release](https://github.com/BookCatKid/SDPro/releases/tag/v1.1.0) and the [original May firmware](https://raw.githubusercontent.com/BookCatKid/SDPro/main/stock/SDPro_V1.0.6_20260525_174828.bin). Compare their SHA-256 hashes with the [tested files](docs/round-trip.md). Keep the original file accessible offline.
 2. If you need a complete snapshot of the device, [back up the flash over UART](docs/hardware.md) before the first install. The original download contains the vendor program and bootloader. It cannot reconstruct lost photos or personal settings.
 3. Keep power steady. Open the local address shown by the clock, select **Firmware Update (OTA)**, choose the Cove binary and press **Start Update**. Keep the filename unchanged. Wait through the reboot.
 4. Save the 12-character key shown on the display. Join the displayed Cove network and open [192.168.4.1](http://192.168.4.1/). Use the same device key to unlock the page. Stay connected even if your phone reports no internet.
@@ -35,7 +35,7 @@ Use a trusted network. The portal uses HTTP and the optional MQTT connection is 
 Open **Firmware and recovery** in the local portal.
 
 - **Install Cove update** accepts compatible, uncompressed Cove binaries up to 480 KiB.
-- **Restore stock V1.0.6** accepts only [SDPro_V1.0.6_20260525_174828.bin](https://raw.githubusercontent.com/JUZIPi-tech/SD_PRO/5dc22a11d6ca5ffa8cc2aad103cd82e7c77d7e1d/SDPro_V1.0.6_20260525_174828.bin). Cove checks the staged file against the vendor SHA-256, clears its own settings and schedules the copy on reboot. If the final step fails, Cove may come back in setup mode.
+- **Restore stock V1.0.6** accepts only [SDPro_V1.0.6_20260525_174828.bin](https://raw.githubusercontent.com/BookCatKid/SDPro/main/stock/SDPro_V1.0.6_20260525_174828.bin). Cove checks the staged file against the vendor SHA-256, clears its own settings and schedules the copy on reboot. If the final step fails, Cove may come back in setup mode.
 
 Wait for the clock to boot before removing power. Returning to stock removes Cove's recovery mode. Reinstalling Cove after a restore generates a fresh key and requires Wi-Fi setup again. Forget the old network on your phone if it remembers an outdated password.
 
@@ -59,6 +59,10 @@ bash tests/vendor.sh
 bash tests/offline.sh
 ```
 
-The build writes `.pio/build/sdpro/firmware.bin`. Use a filename beginning with `SDP` for the vendor page. The test scripts use a Linux host with GCC, G++, OpenSSL headers, curl and shasum. The download script fetches the May file from a pinned vendor commit and verifies it locally. The offline test validates both images and exercises the ESP8266 Arduino bootloader copy routine against RAM. CI publishes only Cove and its checksum.
+The build writes `.pio/build/sdpro/firmware.bin`. Use a filename beginning with `SDP` for the vendor page. The test scripts use a Linux host with GCC, G++, OpenSSL headers and shasum. The vendor test verifies the SHA-256 of the bundled [stock backup](stock/SDPro_V1.0.6_20260525_174828.bin) offline. The offline test validates both images and exercises the ESP8266 Arduino bootloader copy routine against RAM. CI publishes only Cove and its checksum.
 
-Cove uses ESP8266 Arduino, TFT_eSPI and PubSubClient. See [third-party notices](licenses/) and the [hardware notes](docs/hardware.md). The manufacturer's firmware remains in the vendor repository.
+## License
+
+The original Cove code and documentation are available under the [MIT License](LICENSE). ESP8266 Arduino, TFT_eSPI and PubSubClient have [separate licenses](licenses/).
+
+The [stock backup](stock/SDPro_V1.0.6_20260525_174828.bin) is an unmodified copy of [JUZIPi-tech’s May 25 firmware](https://raw.githubusercontent.com/JUZIPi-tech/SD_PRO/5dc22a11d6ca5ffa8cc2aad103cd82e7c77d7e1d/SDPro_V1.0.6_20260525_174828.bin) for wireless recovery. The vendor retains its rights to the binary. Cove’s MIT license does not cover it.

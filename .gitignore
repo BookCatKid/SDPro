@@ -7,7 +7,8 @@
 *.zip
 __pycache__/
 .env*
-stock/
+stock/*
+!stock/SDPro_V1.0.6_20260525_174828.bin
 RECOVERY-KEY*
 include/recovery_key.h
 secrets*
