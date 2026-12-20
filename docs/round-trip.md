@@ -7,7 +7,7 @@ This test used one 4 MiB SD Pro with an ESP-12F and 240 × 240 display. All firm
 | Private development build → Cove 1.1.0 | After the update, the clock rejoined Wi-Fi, served the new version and returned a SHA-256 calculated from its active flash image. It matched the file below. |
 | Cove 1.1.0 → May SD Pro V1.0.6 | The dedicated restore handler verified the staged vendor file. After reboot the vendor web UI and JavaScript matched the original fingerprints. The version route again returned 404. The theme list included “Flip Clock”. |
 | Check storage | Before replacing stock and after restoring it, the photo manager reported 3,121,152 total and 1,900,544 used bytes. This checks volume availability and reported use. Individual files were not compared byte for byte. |
-| May SD Pro V1.0.6 → Cove 1.1.0 | The restored vendor updater accepted the same Cove image. After reboot the device advertised its Cove setup network again. |
+| May SD Pro V1.0.6 → Cove 1.1.0 | The restored vendor updater accepted the same Cove image. After reboot the device advertised its Cove setup network and displayed a fresh key. Once provisioned, the same clock rejoined the home network. Its version was Cove 1.1.0 and its active flash SHA-256 matched the release file again. |
 
 ## Images used
 
